@@ -2,11 +2,11 @@ I'm not a particular big supporter of JavaScript, but I have been forced to use 
 
 Now, I've been using Scalaz validation for sometime and it's great.  However, it has been quite verbose and repetitive for me.  I have tried to build libraries around Scalaz validation to make the syntax a bit cleaner.  For instance, I help Lars with [Scalaz Validation Extensions](https://github.com/typelevel/scalaz-contrib/tree/master/validation-ext) which is a declarative syntax around Scalaz validation and also built my own [failed attempt](https://github.com/OleTraveler/czar-of-convert) of a library where the premise was to try and Kleisli arrows to compose `type Validator[+E, T] = T => E\/T` functions.
 
-Recently, I have been introduced to Free Applicative watching the John de Goes [Free Applicative](https://www.youtube.com/watch?v=H28QqxO7Ihc) video.  The Bones Validation project is attempt to create Joi like syntax using Cat's Free Applicative.  The advantage of using Free Applicative is that we can develop different types of interpreters.  The most obvious ones would be marshalling and unmarshalling from Json to case class and vice versa.  However, some other interesting ones would be a documentation interpreter to turn the internal schema into swagger.  Or even auto generate some html and JavaScript to post data to an endpoint using the data descriptions.
+Recently, I have been introduced to Free Applicative watching the John de Goes [Free Applicative](https://www.youtube.com/watch?v=H28QqxO7Ihc) video.  The Bones Validation project is attempt to create Joi like syntax using Cat's Free Applicative.  The advantage of using Free Applicative is that we can develop different types of interpreters.  The most obvious ones would be marshalling and unmarshalling from Json to case class and vice versa.  However, some other interesting interpreteres would be a documentation interpreter to turn the internal schema into swagger or even auto generate some html and JavaScript to post data to an endpoint using the data descriptions.
 
-About half way through coding the prototype, I found watch the [Xenomorph Video](https://www.youtube.com/watch?v=oRLkb6mqvVM) which is basically trying to solve the exact same problem.  I decided to finish this project because I figured it would be a good exercise and also I think that Joi syntax looks a little nicer than Xenomorph syntax.
+About half way through coding the prototype, I found watch the [Xenomorph Video](https://www.youtube.com/watch?v=oRLkb6mqvVM) which is basically trying to solve the exact same problem.  I decided to finish this project because I figured it would be a good exercise and also I think that Joi syntax looks a little nicer than Xenomorph syntax.  Also, inner workings of Xenomorph has some very challenging concept that I haven't quite grasped yet -- though it does use Free Applicative as well.  At some point it would be great to reflect the differences between these two projects.
 
-Here's a [link](https://github.com/OleTraveler/bones/blob/da0c64bb4d7b3b76712cb79e8c3a2660e487912e/README.md) to the working prototype (before I expanded this project a bit too much[1]) and I must say that I think the syntax and how it works it pretty nice.  Here is an example syntax to validate a credit card object.
+Here's a [link](https://github.com/OleTraveler/bones/blob/da0c64bb4d7b3b76712cb79e8c3a2660e487912e/README.md) to the working prototype (before I made a mess of this project, I'll bring it back into shape) and I must say that I think the syntax and how it works it pretty nifty.  Here is an example syntax to validate a credit card object.
 
 ```scala
     val prog = obj.obj12 (
@@ -26,5 +26,6 @@ Here's a [link](https://github.com/OleTraveler/bones/blob/da0c64bb4d7b3b76712cb7
         key("zipCode").string().optional()
       ).optional().transform[BillingLocation]
     ).transform[CC]
-    //final type is basically BonesOp[CC] which we can lift to a FreeApplicative
+    //final type is basically BonesOp[CC] which we can lift to a FreeApplicative and run natural transformations.
 ```
+That obj12 method is pretty ugly.
