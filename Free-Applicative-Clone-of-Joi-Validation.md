@@ -34,8 +34,3 @@ Here's a [link](https://github.com/OleTraveler/bones/blob/master/src/test/scala/
     ).transform[CC]
     //final type is basically BonesOp[CC] which we can lift to a FreeApplicative and run natural transformations.
 ```
-
-# Current Deficiencies
-* That obj12 method is pretty ugly.  
-* Validating two fields together is currently not possible (eg is expMonth / expYear > today).  
-* Only unmarshalling (JSON to Case Class) is supported.
